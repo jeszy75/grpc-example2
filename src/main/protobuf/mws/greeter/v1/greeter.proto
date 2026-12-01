@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package mws.greeter.v1;
+
+option java_package = "mws.greeter.v1";
+option java_multiple_files = true;
+option java_outer_classname = "GreeterProto";
+
+// The greeter service definition:
+service Greeter {
+  // Sends a greeting in the default language:
+  rpc SayHello(HelloRequest) returns (HelloResponse);
+
+  // Sends a greeting in the language specified:
+  rpc SayHelloInLanguage(LocalizedHelloRequest) returns (LocalizedHelloResponse);
+
+  // Sends the supported languages:
+  rpc GetSupportedLanguages(GetSupportedLanguagesRequest) returns (GetSupportedLanguagesResponse);
+
+  rpc SayHelloInAllLanguages(HelloRequest) returns (stream LocalizedHelloResponse);
+}
+
+// A request message containing the user's name:
+message HelloRequest {
+  string name = 1;
+}
+
+// A response message containing the greeting:
+message HelloResponse {
+  string message = 1;
+}
+
+// A localized request message containing the user's name:
+message LocalizedHelloRequest {
+  string name = 1;
+
+  // The IETF BCP 47 language code (e.g., "en", "hu", "it"):
+  string language_code = 2;
+}
+
+// A localized response message containing the greeting:
+message LocalizedHelloResponse {
+  string message = 1;
+
+  // The IETF BCP 47 language code (e.g., "en", "hu", "it"):
+  string language_code = 2;
+}
+
+message GetSupportedLanguagesRequest {}
+
+message GetSupportedLanguagesResponse {
+  repeated string language_codes = 1;
+}
